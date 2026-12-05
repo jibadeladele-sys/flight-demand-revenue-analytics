@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/user/Documents/My GitHub/Flight-Demand-Revenue-Analytics/flight_demand.db/flight_demand.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="6163"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="flight_demand" custom_title="0" dock_id="1" table="4,13:mainflight_demand"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011e00ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">--First, explore and check the database
+
+-- List the tables in the database
+
+ 
+
+SELECT *
+
+FROM flight_demand
+
+LIMIT 10;
+--Q1 Which airlines have the highest flight-record volume and total booked seats 
+SELECT
+
+    airline,
+
+    COUNT(*) AS flight_records,
+
+    SUM(booked_seats) AS total_booked_seats,
+
+    ROUND(AVG(booked_seats), 2) AS avg_booked_seats_per_record
+
+FROM flight_demand
+
+GROUP BY airline
+
+ORDER BY total_booked_seats DESC;
+
+--Q2. Which origin-to-destination routes have the highest booked-seat demand?
+
+SELECT
+
+    route_origin,
+
+    route_destination,
+
+    COUNT(*) AS flight_records,
+
+    SUM(booked_seats) AS total_booked_seats,
+
+    ROUND(AVG(route_popularity_score), 2) AS avg_route_popularity
+
+FROM flight_demand
+
+GROUP BY route_origin, route_destination
+
+ORDER BY total_booked_seats DESC
+
+LIMIT 15;
+
+
+--Q4 Which months and seasons have the highest flight activity and booked-seat demand?
+
+-- Demand by month number
+
+ -- Demand by season
+
+ 
+
+
+ -- Demand by season
+
+SELECT
+
+    season,
+
+    COUNT(*) AS flight_records,
+
+    SUM(booked_seats) AS total_booked_seats
+
+FROM flight_demand
+
+GROUP BY season
+
+ORDER BY total_booked_seats DESC;
+
+
+
+
+
+
+
+
+
+
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
